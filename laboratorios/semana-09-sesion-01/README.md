@@ -116,7 +116,7 @@ Debajo de cada feature: de qué hallazgo o conocimiento del dominio sale, qué e
 
 **Ruta de tu notebook de features en tu fork:**
 
-_(tu respuesta)_
+[`psets/proyecto/modelado/features_proyecto.ipynb`](../../psets/proyecto/modelado/features_proyecto.ipynb). El modelo predice, al inicio de cada semestre, si cada disco SSD vivo falla en los 6 meses siguientes. Features que se quedan: `tasa_fallas_nodo` (fallas previas del nodo / discos del nodo, del hallazgo 3), `slot_conocido` (si el inventario registra el slot) y `nodo_grande` (más de 12 discos en el nodo: 3.38% de fallas contra 0.31%). Juntas suben la AP del gradient boosting de 0.0511 a 0.0540, y `nodo_grande` casi duplica la de la regresión logística (0.021 → 0.039). Descartada: `tasa_fallas_rack`, que bajó la AP a 0.0493 aunque su correlación parecía mejor.
 
 ## Antes de la próxima sesión
 

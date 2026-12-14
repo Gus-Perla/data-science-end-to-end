@@ -121,13 +121,17 @@ Copia de tu notebook de la sesión pasada solo las líneas que construyen tus 2 
 
 Escribe qué columnas son numéricas, cuáles categóricas y cuáles ya están listas, y cuál es el objetivo. Deja fuera toda columna que no exista al momento de predecir.
 
-_(tu clasificación)_
+- **Objetivo:** `falla_6m` (1 si el disco falla en los 6 meses siguientes al corte).
+- **Numéricas** (imputar con la mediana y escalar): `slot_id`, `discos_en_nodo`, `discos_en_rack`, `fallas_previas_nodo`, `fallas_6m_nodo`, `fallas_previas_rack`, `tasa_fallas_nodo`, `slot_conocido`, `nodo_grande` (las dos últimas son binarias; escalarlas no cambia nada para los árboles).
+- **Categóricas** (imputar con la más frecuente y one-hot con `handle_unknown="ignore"`): `model`, `app`.
+- **Ya listas:** ninguna.
+- **Fuera:** `fecha_falla` (es el futuro), los atributos SMART (solo existen para discos que ya fallaron), `node_id`, `rack_id` e `id_disco` (identificadores) y `corte` (se usa para dividir, no como feature).
 
 ### Paso 3: decide cómo dividir (5 minutos)
 
 ¿Tu modelo predice el futuro a partir de filas con fecha? Si sí, divide por fecha dentro de `cargar_y_dividir`; si no, al azar. Justifica.
 
-_(tu decisión)_
+**Sí: divido por fecha.** El modelo se usa al inicio de un semestre para predecir las fallas de ese semestre, con lo aprendido de los anteriores. `cargar_y_dividir` entrena con los cortes 2018-07-01 y 2019-01-01 y prueba con el corte 2019-07-01. Además, el mismo disco y el mismo nodo aparecen en los tres cortes y la tasa de fallas sube con el tiempo (0.44% → 0.77%): una división al azar mezclaría el futuro de la flota con el pasado y daría métricas optimistas (en la Semana 11 se vio: el doble de AP).
 
 ### Paso 4: corre el script (10 minutos)
 
@@ -139,7 +143,13 @@ python3 pipeline_proyecto.py
 
 Si corre de principio a fin en una terminal nueva, sin el notebook abierto, otro código ya lo puede importar. Anota la forma de los conjuntos de entrenamiento y prueba ya preparados, y la lista de columnas que produce.
 
-_(lo que imprimió tu script)_
+```
+$ cd psets/proyecto/modelado && python pipeline_proyecto.py
+Entrenamiento: (192237, 29) (925 fallas) Prueba: (95407, 29) (737 fallas)
+['numericas__slot_id', 'numericas__discos_en_nodo', 'numericas__discos_en_rack', 'numericas__fallas_previas_nodo', 'numericas__fallas_6m_nodo', 'numericas__fallas_previas_rack', 'numericas__tasa_fallas_nodo', 'numericas__slot_conocido', 'numericas__nodo_grande', 'categoricas__model_A1', ..., 'categoricas__model_C2', 'categoricas__app_DAE', ..., 'categoricas__app_none']
+```
+
+29 columnas: 9 numéricas + 11 modelos de disco + 9 aplicaciones.
 
 ## Antes de la próxima sesión
 

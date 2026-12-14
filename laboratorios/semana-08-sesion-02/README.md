@@ -56,15 +56,18 @@ Notebook: [`starter/ejercicio1_explorar.ipynb`](./starter/ejercicio1_explorar.ip
 
 **Respuesta 2 (TODO 2):** mira el histograma después del TODO 2. ¿Por qué casi todo el histograma queda comprimido a la izquierda?
 
-No. La regla del IQR marca 334 viajes (todos por arriba de 32.55 + 1.5·18.56 ≈ 60.4), pero solo 15 son el error 999.99. Los otros 319 incluyen 302 viajes con tarifa exactamente 70.00, y el resto son viajes largos de verdad. Para averiguarlo, contaría con `value_counts()` las tarifas atípicas (un valor exacto repetido cientos de veces es una regla, no ruido) y cruzaría esas filas con las zonas de origen y destino y con la distancia. Si las tarifas altas corresponden a viajes largos o al aeropuerto, son reales y hay que conservarlas. Que un valor sea atípico no lo convierte en un error.
+Porque el eje x tiene que llegar hasta 999.99 para mostrar los 15 viajes con tarifa de error, y con 50 barras cada una cubre unos 20 dólares: casi todas las tarifas reales (de 1.60 a 70, con mediana 22.60) caen en las primeras tres o cuatro barras, y las 15 de 999.99 quedan como una barra aislada en el extremo derecho, con el resto del eje vacío. El valor extremo define la escala del gráfico, como define la media (31.39) y la desviación (70.99).
 
 **Respuesta 3 (TODO 3 y 4):** la regla del IQR marca más de 300 viajes con tarifa atípica. ¿Esperas que todos sean errores? ¿Cómo lo averiguarías?
 
-_(tu respuesta)_
+No. La regla del IQR marca 334 viajes (todos por arriba de 32.55 + 1.5·18.56 ≈ 60.4), pero solo 15 son el error 999.99. Los otros 319 incluyen 302 viajes con tarifa exactamente 70.00, y el resto son viajes largos de verdad. Para averiguarlo, contaría con `value_counts()` las tarifas atípicas (un valor exacto repetido cientos de veces es una regla, no ruido) y cruzaría esas filas con las zonas de origen y destino y con la distancia. Si las tarifas altas corresponden a viajes largos o al aeropuerto, son reales y hay que conservarlas. Que un valor sea atípico no lo convierte en un error.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota el límite superior, cuántos atípicos marcó y cómo se reparten)_
+- **TODO 1:** `describe()` muestra el máximo de `tarifa` en 999.99 (con media 31.39 y desviación 70.99, contra mediana 22.60), el mínimo de `duracion_min` en -74.0 y `pasajeros` con 2880 valores y mínimo 0.
+- **TODO 2:** el histograma queda comprimido a la izquierda, con una barra aislada en 999.99.
+- **TODO 3:** Q1 = 13.99, Q3 = 32.55, IQR = 18.56, **límite superior 60.40**: **334 viajes** atípicos.
+- **TODO 4:** de los 334, **15** tienen la tarifa de error 999.99, **302** tienen una tarifa exacta de 70.00 y **17** son tarifas altas de viajes largos (la siguiente más frecuente, 64.16, aparece una sola vez). Además hay **10** duraciones negativas.
 
 ## Durante el ConcepTest
 
@@ -135,7 +138,7 @@ En el paso 5 del notebook, para cada hallazgo: una celda de código con el núme
 
 **Ruta de tu notebook de exploración en tu fork:**
 
-_(tu respuesta)_
+[`psets/proyecto/modelado/explorar_proyecto.ipynb`](../../psets/proyecto/modelado/explorar_proyecto.ipynb), sobre `psets/proyecto/data/processed/ssd_semestres.csv` (lo generan `ingesta/traer_datos.py` y `calidad/limpiar.py` a partir de los dos archivos de SSD de `plantilla-eda/`). Los tres hallazgos: la tasa de fallas crece con el tiempo (0.44% → 0.77% por semestre: división por fecha y métricas para clase rara), los atributos SMART solo existen para los discos que ya fallaron (no se pueden usar) y las fallas se concentran en algunos nodos (2.87% contra 0.50%: feature de vecindario).
 
 ## Antes de la próxima sesión
 
@@ -143,4 +146,4 @@ _(tu respuesta)_
 
 La tarifa fija de JFK y la hora del día no existen como columnas del dataset de taxis. ¿Cómo le darías esa información a un modelo?
 
-_(tu respuesta)_
+Creando columnas derivadas de las que sí existen, con conocimiento del negocio: una columna binaria `es_tarifa_fija` que vale 1 cuando el viaje va de JFK a Manhattan o al revés (para que el modelo no tenga que adivinar ese precio desde la distancia), y de `fecha_hora_inicio` la hora, el día de la semana, si es fin de semana y si es hora pico (y la hora como seno y coseno, para que 23 y 0 queden cerca). Todas existen en el momento de pedir el taxi.

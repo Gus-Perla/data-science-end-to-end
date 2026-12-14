@@ -149,11 +149,11 @@ Agrega la sección **Versionado y registro**: cómo se llama tu modelo en el reg
 
 **¿Con qué criterio decides que una versión nueva de tu modelo pasa a producción? ¿Quién lo decide en tu proyecto, y dónde queda registrada la decisión?**
 
-_(tu respuesta)_
+Una versión nueva de `fallas-ssd` recibe el alias `produccion` solo si: (1) en la validación temporal su AP supera la de la versión actual por más que la desviación entre pliegues (~0.015), o la iguala con menor costo; (2) con su umbral, su costo en el último semestre completo es menor que el de la versión actual; y (3) las pruebas pasan. Hoy hay dos versiones: la 1 (la corrida `aa92ac4d…` del PSet 3, AP 0.0540) en `produccion`, y la 2 (`learning_rate=0.05`, 200 iteraciones, AP 0.0543), que **no** pasa porque la diferencia es ruido. Lo decide el responsable del modelo con el visto bueno de operaciones, y queda registrado en el registro de MLflow (alias y etiquetas `umbral` y `ap_prueba` de cada versión) y en [`docs/despliegue.md`](../../psets/proyecto/docs/despliegue.md), que también tiene los pasos para volver a la versión anterior.
 
 **Si tu servicio corre en un contenedor sin acceso al servidor de MLflow, ¿cómo sabe qué versión está sirviendo?**
 
-_(tu respuesta)_
+Porque la versión viaja dentro de la imagen: `python -m servicio.exportar_modelo` toma la versión con el alias `produccion` y escribe `servicio/modelo.joblib` junto con `servicio/modelo_info.json` (número de versión, umbral y `run_id`) y `modelo_version.txt`; el `Dockerfile` copia esos archivos. El servicio los lee al arrancar, `/salud` responde `"version_modelo": "1"` y `"umbral": 0.015`, y cada predicción (y cada fila de la lista del lote) lleva `version_modelo`.
 
 ## Antes de la próxima sesión
 

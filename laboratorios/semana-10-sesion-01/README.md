@@ -112,19 +112,21 @@ Una fila por modelo, con la métrica de tu proyecto en entrenamiento y en prueba
 
 **¿Cuál es tu línea base, y por qué esa y no otra?**
 
-_(tu respuesta)_
+Una **regla del dominio: la tasa de falla histórica de cada modelo de disco** (una regresión logística que solo ve `model`, casi sin regularizar, que reproduce exactamente esa tasa). Es lo que haría operaciones sin modelo ("los C1 y C2 fallan más"), y es más exigente que un `DummyClassifier`, que daría la misma probabilidad a todos (AP igual a la proporción de fallas, 0.0077 en prueba). La regla saca AP 0.022 en prueba. Notebook: [`modelos_proyecto.ipynb`](../../psets/proyecto/modelado/modelos_proyecto.ipynb); tabla: `resultados_proyecto.csv`.
 
 **¿Alguno de tus modelos se sobreajusta? Muestra la evidencia con números de tu tabla.**
 
-_(tu respuesta)_
+Sí, **el bosque aleatorio sin límite**: AP de **0.689 en entrenamiento y 0.026 en prueba** (brecha 0.663), peor en prueba que la regresión logística, con AUC de 0.674. Memoriza los 925 discos que fallaron en entrenamiento. El gradient boosting también tiene brecha (0.183 contra 0.054), pero es el mejor en prueba. Ojo: las brechas negativas de los modelos simples (por ejemplo -0.023 en la logística) no son "mejor que perfecto": el semestre de prueba tiene más fallas (0.77% contra 0.48%) y la AP sube con la proporción de positivos.
 
 **¿Qué regularización aplicaste (o por qué no hizo falta), y qué cambió en la tabla?**
 
-_(tu respuesta)_
+- **Bosque:** `min_samples_leaf=50` (cada hoja con al menos 50 discos): la AP de entrenamiento baja de 0.689 a 0.104, la brecha de 0.663 a 0.056, y la de prueba **sube de 0.026 a 0.048**.
+- **Regresión logística:** C de 1 a 0.01 (regularización L2 más fuerte): la AP de prueba sube de 0.039 a 0.047.
+- **Gradient boosting:** con los valores por defecto (100 iteraciones, `learning_rate` 0.1) ya generaliza bien; una variante más lenta (0.05 y 200 iteraciones, Semana 13) dio 0.0543, igual.
 
 **¿Cuánto mejora tu mejor modelo a la línea base?**
 
-_(tu respuesta)_
+El gradient boosting saca **AP 0.054** en prueba contra **0.022** de la línea base: **2.4 veces** (y 7 veces una lista al azar). En AUC, 0.889 contra 0.798. Y en lo que importa a operaciones: en el 1% de discos de mayor riesgo encuentra el 6.8% de las fallas del semestre, contra 1% de la regla (que no puede ordenar dentro de un mismo modelo de disco).
 
 ## Antes de la próxima sesión
 

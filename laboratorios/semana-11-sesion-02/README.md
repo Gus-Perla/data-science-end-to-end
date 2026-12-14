@@ -118,19 +118,27 @@ Escribe qué error es más caro en tu proyecto (sobreestimar o subestimar, un fa
 
 **¿Qué esquema de validación corresponde a tu proyecto, y por qué?**
 
-_(tu respuesta)_
+**Temporal:** cada pliegue entrena con los semestres anteriores y valida con el siguiente (entrenar con 2018-07 → validar 2019-01; entrenar con 2018-07 y 2019-01 → validar 2019-07). El modelo se usa para predecir el semestre que viene, la tasa de fallas cambia con el tiempo (0.44% → 0.77%) y las features de historia (fallas previas) solo tienen sentido mirando hacia atrás. También probé **por nodo** (`GroupKFold` por `node_id`), porque el mismo nodo aparece en los tres cortes. Notebook: [`validacion_proyecto.ipynb`](../../psets/proyecto/modelado/validacion_proyecto.ipynb); tabla: `validacion_proyecto.csv`.
 
 **¿Cambió la conclusión entre el esquema al azar y el tuyo? Muestra los números.**
 
-_(tu respuesta)_
+**Sí, en dos cosas.**
+
+| Esquema | Gradient boosting (AP) | Bosque aleatorio (AP) |
+|---|---|---|
+| Temporal | 0.0383 ± 0.0157 (0.023, 0.054) | 0.0368 ± 0.0114 (0.025, 0.048) |
+| Por nodo | 0.0741 ± 0.0099 | 0.0799 ± 0.0095 |
+| Al azar (estratificado) | 0.0735 ± 0.0075 | 0.0800 ± 0.0121 |
+
+Al azar, el desempeño parece el doble (0.074 contra 0.038): el modelo entrena con semestres posteriores y "ve" el futuro de la flota. Y el orden cambia: al azar gana el bosque (0.080 contra 0.074); en el esquema temporal, el gradient boosting, por poco.
 
 **¿La diferencia entre tu modelo final y el segundo es mayor que la variación entre pliegues? ¿Sigues eligiendo el mismo?**
 
-_(tu respuesta)_
+**No.** En el esquema temporal la diferencia es 0.0015 (0.0383 contra 0.0368), y la desviación entre pliegues es de 0.011 a 0.016: diez veces más. Los dos modelos empatan. **Sigo eligiendo el gradient boosting**, pero no por su métrica: con desempeño equivalente, entrena 5 veces más rápido (2 s contra 11 s) y el modelo guardado es mucho más liviano para servirlo.
 
 **¿Qué métrica del negocio elegiste, y qué dice que no decía la anterior?**
 
-_(tu respuesta)_
+El **costo de los errores del semestre**: 500 dólares por cada falla no anticipada (reconstrucción, guardia, servicio degradado) y 10 por cada disco sano que recibe la acción preventiva (respaldo y revisión diaria de SMART). Con el umbral elegido en validación (**0.015**), en el semestre de prueba el modelo marca 5216 discos, anticipa 316 de 737 fallas y baja el costo de **368 500 a 259 500 dólares (30% menos)**. La AP no decía tres cosas: que el modelo **sí ahorra dinero** con una AP que parece baja (0.054); que la regla por modelo de disco, con AP 0.022, **pierde** dinero (13 060 dólares más que no hacer nada); y que el modelo **solo compensa si la acción es barata**: con 50 dólares por acción, ningún umbral le gana a no hacer nada. Eso define para qué sirve: priorizar respaldos y vigilancia, no reemplazar discos.
 
 ## Antes de la próxima sesión
 

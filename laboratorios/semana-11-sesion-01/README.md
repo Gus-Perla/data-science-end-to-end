@@ -125,11 +125,13 @@ La tabla de corridas de tu experimento, exportada con `mlflow.search_runs(...).t
 
 **¿Qué modelo elegiste como final? Escribe su `run_id` y los números del registro que sostienen la decisión.**
 
-_(tu respuesta)_
+**Gradient boosting**, `run_id` **`aa92ac4d64ec453d8880ddc9b7b524b4`** (experimento `fallas-ssd`, etiqueta `candidato = final`). Del registro (`corridas_proyecto.csv`): AP en prueba **0.0540**, contra 0.0483 del bosque aleatorio, 0.0468 de la logística, 0.0461 de la red neuronal y 0.0223 de la línea base; AUC 0.889; 2.2 segundos de entrenamiento. Todas las corridas tienen el mismo corte de prueba (2019-07-01) y la misma huella de datos (`d2bf3ec47cb8`). Cargado desde el registro, reproduce la AP registrada exactamente (0.0539914951). Notebook: [`experimentos_proyecto.ipynb`](../../psets/proyecto/modelado/experimentos_proyecto.ipynb).
 
 **Si otra persona clona tu repositorio, ¿qué necesita para obtener exactamente el mismo número? ¿Qué de eso quedó registrado en MLflow y qué no?**
 
-_(tu respuesta)_
+Necesita: el código de este commit (`ingesta/traer_datos.py`, `calidad/limpiar.py`, `modelado/pipeline_proyecto.py` y el notebook), los dos archivos crudos de SSD (están comprimidos en el repositorio), la misma limpieza (muestra del 10% con semilla 42), la misma división por fecha, los mismos hiperparámetros y semilla del modelo (`random_state=42`) y las versiones de `requirements.txt` (scikit-learn 1.5.2).
+
+**Quedó en MLflow:** los hiperparámetros, el corte de prueba, la huella del archivo procesado, la lista de columnas, las métricas y el pipeline entrenado. **No quedó:** el commit del código, las versiones de las librerías y la semilla de la muestra de `limpiar.py` (están en el código, no en la corrida; si la muestra cambiara, la huella lo delataría).
 
 ## Antes de la próxima sesión
 

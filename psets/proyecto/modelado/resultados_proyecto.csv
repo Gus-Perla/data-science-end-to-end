@@ -1,0 +1,7 @@
+modelo,ap_entrenamiento,ap_prueba,brecha,auc_prueba,recall_top1_prueba,segundos
+linea base (tasa por modelo),0.012,0.0223,-0.0103,0.798,0.0095,0.22
+logistica C=1,0.0284,0.0393,-0.0109,0.8752,0.0339,1.36
+logistica C=0.01,0.0236,0.0468,-0.0231,0.8812,0.0339,1.51
+bosque sin limite,0.6887,0.0257,0.6629,0.6736,0.0692,10.76
+bosque min_samples_leaf=50,0.1044,0.0483,0.0561,0.8827,0.0773,10.3
+gradient boosting,0.1828,0.054,0.1288,0.8892,0.0678,1.97

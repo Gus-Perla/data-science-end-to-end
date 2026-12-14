@@ -140,7 +140,7 @@ _(tu respuesta)_
 
 **¿Qué patrón elegiste para tu proyecto, y qué número de latencia lo decide?**
 
-_(tu respuesta)_
+**Por lotes, una vez por semestre** ([`psets/proyecto/docs/despliegue.md`](../../psets/proyecto/docs/despliegue.md)). El número que lo decide: la lista se puede esperar **días** (se arma al inicio del semestre y se trabaja durante semanas en las ventanas de mantenimiento), y predice fallas a **6 meses**. Todos los discos se conocen de antemano (están en el inventario) y las features solo usan datos anteriores al corte. El lote (`servicio/puntuar_lote.py`) puntúa los 95 407 discos de la muestra en menos de 5 segundos. Lo que se pierde: si un nodo empieza a fallar a mitad del semestre, sus vecinos no suben en la lista hasta el corte siguiente; si eso resultara caro, se correría el lote cada mes, no en tiempo real. Las pruebas están en `psets/proyecto/modelado/test_pipeline_proyecto.py` (5 pruebas) y `psets/proyecto/servicio/test_api.py` (8 pruebas); las 13 pasan con `pytest psets/proyecto -v` desde la raíz.
 
 **Rompe a propósito una de tus pruebas (cambia un valor esperado), haz push y mira qué pasa en GitHub. Después arréglala. ¿Qué te dijo GitHub, y dónde lo viste?**
 

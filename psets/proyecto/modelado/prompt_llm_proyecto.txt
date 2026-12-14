@@ -1,0 +1,48 @@
+Estimas el riesgo de que un disco SSD de un centro de datos falle en los proximos 6 meses. Columnas: model (modelo del disco), app (aplicacion que corre), slot_id (slot en el servidor, vacio si no se registro), discos_en_nodo y discos_en_rack (cuantos discos hay en el mismo servidor y rack), fallas_previas_nodo y fallas_previas_rack (discos de su servidor y rack que ya fallaron antes), fallas_6m_nodo (fallas de su servidor en los ultimos 6 meses). En la flota real falla menos del 1% de los discos por semestre; en los ejemplos hay mas fallas para que las veas.
+Abajo hay 30 discos con su resultado (falla_6m = 1 si fallo) y 10 discos sin resultado. Responde solo con 10 numeros entre 0 y 1, uno por linea, con la probabilidad de falla de cada disco sin resultado, en el mismo orden, sin texto adicional.
+
+Discos con resultado:
+model,app,slot_id,discos_en_nodo,discos_en_rack,fallas_previas_nodo,fallas_6m_nodo,fallas_previas_rack,falla_6m
+C1,DAE,,16,31,1,1,1,1
+A1,RM,,12,144,0,0,0,0
+B2,none,16.0,3,52,0,0,1,1
+B3,WSM,12.0,13,350,0,0,94,1
+C1,none,,12,13,0,0,0,0
+B1,WSM,6.0,3,45,0,0,0,1
+A2,none,2.0,1,42,0,0,0,0
+A2,SS,,12,27,0,0,0,0
+A1,none,19.0,2,39,0,0,0,0
+A1,WSM,19.0,2,32,0,0,0,0
+B1,WSM,2.0,3,42,0,0,0,0
+A4,none,2.0,2,32,0,0,0,0
+C1,WSM,25.0,13,151,0,0,1,0
+A6,RM,,12,48,0,0,0,1
+C1,WSM,13.0,12,278,0,0,0,0
+C1,WPS,22.0,3,12,0,0,0,1
+A2,RM,,12,72,0,0,0,0
+C1,WPS,13.0,3,26,0,0,0,0
+B2,none,16.0,2,48,0,0,0,0
+C1,WSM,6.0,12,154,0,0,0,0
+C1,RM,16.0,3,25,0,0,0,1
+B1,WSM,6.0,3,36,0,0,0,0
+A4,WS,2.0,3,11,0,0,0,1
+A1,none,16.0,12,216,0,0,0,0
+A1,WSM,26.0,12,193,0,0,1,0
+A1,RM,6.0,12,36,0,0,0,1
+A2,SS,2.0,1,20,0,0,0,0
+A1,RM,16.0,12,228,0,0,0,0
+C1,WSM,23.0,16,104,0,0,0,1
+A6,none,,12,144,0,0,0,0
+
+Discos sin resultado:
+model,app,slot_id,discos_en_nodo,discos_en_rack,fallas_previas_nodo,fallas_6m_nodo,fallas_previas_rack
+B2,WSM,13.0,12,195,0,0,0
+A4,WSM,2.0,1,12,0,0,0
+C1,none,,12,60,0,0,0
+B3,WSM,12.0,17,166,4,2,14
+C1,WSM,24.0,14,210,0,0,8
+A5,WSM,2.0,3,42,0,0,0
+B2,WSM,12.0,12,290,0,0,1
+B3,none,,12,151,1,0,13
+A1,none,,12,104,0,0,8
+C1,WSM,26.0,13,268,0,0,1

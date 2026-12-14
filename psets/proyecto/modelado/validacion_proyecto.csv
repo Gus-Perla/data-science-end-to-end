@@ -1,0 +1,7 @@
+esquema,modelo,ap_promedio,desviacion,pliegues
+temporal,gradient boosting,0.0383,0.0157,"[0.0226, 0.054]"
+temporal,bosque aleatorio,0.0368,0.0114,"[0.0254, 0.0483]"
+por nodo,gradient boosting,0.0741,0.0099,"[0.064, 0.0701, 0.0715, 0.093, 0.0718]"
+al azar,gradient boosting,0.0735,0.0075,"[0.074, 0.0674, 0.0744, 0.065, 0.0865]"
+por nodo,bosque aleatorio,0.0799,0.0095,"[0.0811, 0.0737, 0.0715, 0.0978, 0.0754]"
+al azar,bosque aleatorio,0.08,0.0121,"[0.095, 0.072, 0.0703, 0.0684, 0.0945]"

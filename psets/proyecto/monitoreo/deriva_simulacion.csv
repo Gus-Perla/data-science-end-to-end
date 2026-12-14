@@ -1,0 +1,5 @@
+escenario,psi_model_promedio,psi_model_max,psi_rack_promedio,psi_rack_max,ap_promedio,tasa_fallas,alerta_con_0.1
+normal (2019-01),0.0019,0.0046,0.0006,0.0019,,0.0052,0.0
+semestre real (2019-07),0.002,0.0048,0.067,0.0873,0.0641,0.0078,0.0
+datos: flota con C1 x4,0.4177,0.4677,0.2703,0.3087,0.0699,0.0161,1.0
+conceptual: firmware A1,0.002,0.0048,0.067,0.0873,0.0397,0.0165,0.0

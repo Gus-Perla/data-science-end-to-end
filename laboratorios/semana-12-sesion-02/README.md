@@ -137,11 +137,18 @@ En `proyecto/README.md`, agrega la sección **Cómo correr el servicio**: cómo 
 
 **¿Qué datos recibe tu servicio, y cuáles de tus features calcula él mismo? ¿Cómo sabes que las calcula igual que en el entrenamiento?**
 
-_(tu respuesta)_
+**Recibe** lo que el inventario sabe del disco el día de la predicción: `id_disco`, `corte` (la fecha), `model`, `app`, `slot_id` (opcional), `discos_en_nodo`, `discos_en_rack`, `fallas_previas_nodo`, `fallas_6m_nodo` y `fallas_previas_rack` (los conteos con `ge=0` y los tamaños con `ge=1`: un valor imposible recibe 422). **Calcula él mismo** `tasa_fallas_nodo`, `slot_conocido` y `nodo_grande`. **Sé que las calcula igual** porque `servicio/api.py` importa `agregar_features` y `columnas_modelo` de `modelado/pipeline_proyecto.py`, la misma función con que se entrenó, en vez de copiarla; y `modelado/test_pipeline_proyecto.py` comprueba esas features contra valores calculados a mano.
 
 **Pega una petición a tu servicio corriendo en el contenedor, y su respuesta:**
 
-_(tu respuesta)_
+La imagen está definida en `psets/proyecto/servicio/Dockerfile`, pero **no la construí**: Docker Desktop no estaba corriendo en esta máquina. La petición y su respuesta son del mismo servicio levantado con `uvicorn servicio.api:app` desde `psets/proyecto/` (el mismo comando que usa el `CMD` de la imagen). Falta repetirla con `docker build -f servicio/Dockerfile -t servicio-fallas-ssd .` y `docker run -p 8000:8000 servicio-fallas-ssd`.
+
+```
+$ curl -X POST localhost:8000/predecir -H "Content-Type: application/json" -d '{"id_disco": "C1-11234", "corte": "2019-07-01", "model": "C1", "app": "WSM", "slot_id": 3, "discos_en_nodo": 16, "discos_en_rack": 120, "fallas_previas_nodo": 2, "fallas_6m_nodo": 1, "fallas_previas_rack": 9}'
+{"id_prediccion":"2b4f26dcf6814a5db173035fb16d2ecd","probabilidad_falla":0.2986,"revisar":true,"version_modelo":"1"}
+```
+
+Un disco con `discos_en_nodo: 0` recibe 422 (`"Input should be greater than or equal to 1"`) sin llegar al modelo.
 
 ## Antes de la próxima sesión
 

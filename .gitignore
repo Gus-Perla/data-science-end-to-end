@@ -51,3 +51,6 @@ _to_delete/
 predicciones.jsonl
 cobros.csv
 modelo_version.txt
+
+# Listas de discos que escribe servicio/puntuar_lote.py (datos, se regeneran).
+psets/proyecto/monitoreo/lista_*.csv

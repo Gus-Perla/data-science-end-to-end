@@ -93,13 +93,13 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_tres_soluciones.ipynb`](./start
 
 **Respuesta 1:** ¿qué LLM usaste? Completa la tabla con los números de tu corrida.
 
-LLM usado: _(confirma qué LLM usaste; el costo está calculado con 2.50 USD por millón de tokens de entrada, ajústalo al precio de tu modelo)_. El prompt tiene 2902 caracteres (unos 726 tokens) y cubre 20 viajes, así que 10 000 viajes son 500 prompts.
+LLM usado: **Claude** (claude.ai). El costo está calculado con el precio de entrada de Claude Sonnet 5.5, 2.00 USD por millón de tokens (con Claude Opus 5.5, 4.00 USD, el costo se duplica). El prompt tiene 2902 caracteres (unos 726 tokens) y cubre 20 viajes, así que 10 000 viajes son 500 prompts.
 
 | | Error en los 20 viajes | Costo de entrenar | Costo de 10 000 viajes al mes | ¿Puedes explicar una predicción? |
 |---|---|---|---|---|
 | Gradient boosting | 0.8957 | ~0.6 s de CPU, prácticamente 0 | prácticamente 0 (corre en milisegundos en el servidor) | Sí: importancias por columna (distancia 0.98, tarifa fija 0.012) y cortes de los árboles |
 | Red neuronal | 0.9637 | 50 a 84 s de CPU, prácticamente 0 | prácticamente 0 | No directamente: 1729 pesos sin significado; requiere herramientas aparte (SHAP) |
-| LLM | 1.0735 | 0 (no se entrena, pero el entrenamiento previo del proveedor es enorme) | ~0.91 USD al mes (500 prompts × 726 tokens × 2.50 USD/M), más la latencia de segundos por llamada | No de forma confiable: puede dar una justificación en texto, pero no es el cálculo real y cambia entre corridas |
+| LLM | 1.0735 | 0 (no se entrena, pero el entrenamiento previo del proveedor es enorme) | ~0.73 USD al mes (500 prompts × 726 tokens × 2.00 USD/M), más la latencia de segundos por llamada | No de forma confiable: puede dar una justificación en texto, pero no es el cálculo real y cambia entre corridas |
 
 **Respuesta 2:** corre el mismo prompt otra vez, en una conversación nueva. ¿Te dio los mismos 20 números? ¿Qué problema le trae eso a una app que le cobra al pasajero?
 
@@ -129,9 +129,15 @@ Elige 10 filas de tu conjunto de prueba y escribe un prompt con algunas filas de
 
 Una tabla con las tres opciones (métrica, costo, explicabilidad) y un párrafo que diga cuál usarías en tu proyecto y por qué, con los números de tu tabla.
 
-_(tu tabla)_
+| | AP en prueba (95 407 discos) | AP en los 10 discos | Costo por semestre | Entrenamiento | ¿Explicable? |
+|---|---|---|---|---|---|
+| Gradient boosting | **0.054** | 0.925 (4 de 5 fallas en su top 5) | ~0 USD | 2 s | Sí: qué columnas usa (tamaño del nodo, modelo de disco, fallas del rack) |
+| Red neuronal (32 neuronas, 993 parámetros) | 0.046 | 0.925 (4 de 5) | ~0 USD | 7 s | No directamente |
+| LLM (Claude, por prompting) | no medible a esa escala | 1.000 (5 de 5) | ~99 USD (solo entrada, 2.00 USD por millón de tokens, Claude Sonnet 5.5) | 0 | Da razones en texto, no verificables |
 
-_(tu decisión)_
+Notebook: [`comparar_proyecto.ipynb`](../../psets/proyecto/modelado/comparar_proyecto.ipynb). Prompt en `prompt_llm_proyecto.txt` y respuestas en `respuestas_llm_proyecto.txt` (las dio Claude, el asistente que ayudó a armar el notebook, solo con el prompt; se puede repetir con otro LLM).
+
+**Uso el gradient boosting.** En los 10 discos el LLM acertó las 5 fallas, pero esa prueba es demasiado fácil: la mitad de los discos falla (en la flota, menos del 1%) y las fallas de la muestra tienen señales obvias. El problema real es encontrar 737 fallas entre 95 407 discos cada semestre, y eso requiere puntuar la flota entera: con el LLM serían 96 550 llamadas, unos 99 dólares por semestre y respuestas que cambian entre corridas. Entre los modelos propios, el gradient boosting tiene la mejor AP (0.054 contra 0.046), entrena 4 veces más rápido que la red y se puede explicar.
 
 ## Antes de la próxima sesión
 
